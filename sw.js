@@ -1,6 +1,7 @@
+// Versão 2: também guarda as folhas (material.js).
 // Guarda a página para abrir sem internet. Com internet, busca sempre a versão mais nova.
 const NOME = 'trilha-do-alemao', ARQ = ['./', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png'];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NOME).then(c => c.addAll(ARQ))); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NOME).then(c => c.addAll(ARQ).then(() => c.add('material.js').catch(() => {})))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
